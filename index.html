@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venkatraj D | SAPUI5, Fiori, BTP & ABAP Developer</title>
+  <meta name="description" content="Portfolio of Venkatraj D, a Software Engineer specializing in SAPUI5, SAP Fiori, SAP BTP, SAP ABAP, RAP, CAP, CDS Views, and OData Services.">
+  <meta name="keywords" content="Venkatraj D, SAP UI5 Developer, SAP Fiori Developer, SAP BTP Developer, SAP ABAP Developer, RAP Developer, CAP Developer, CDS Views, OData Services, Bangalore Software Engineer">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Venkatraj D | SAPUI5, Fiori, BTP & ABAP Developer">
+  <meta property="og:description" content="Portfolio of Venkatraj D, a Software Engineer specializing in SAPUI5, SAP Fiori, SAP BTP, SAP ABAP, RAP, CAP, CDS Views, and OData Services.">
+  <meta property="og:image" content="/og-image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%232563eb%22 font-family=%22sans-serif%22 font-weight=%22bold%22>VD</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+  <div class="custom-cursor-dot" id="customCursorDot" aria-hidden="true"></div>
+
+  <!-- Background Particles & Gradient Blurs -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="gradient-blur gb-1"></div>
+    <div class="gradient-blur gb-2"></div>
+    <div class="gradient-blur gb-3"></div>
+    <canvas id="particlesCanvas"></canvas>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="#home" class="logo-link" aria-label="Venkatraj D home page">
+        <div class="logo-circle">
+          <span class="logo-text">VD</span>
+        </div>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-item active" data-section="home">Home</a></li>
+          <li><a href="#about" class="nav-item" data-section="about">About</a></li>
+          <li><a href="#experience" class="nav-item" data-section="experience">Experience</a></li>
+          <li><a href="#projects" class="nav-item" data-section="projects">Projects</a></li>
+          <li><a href="#skills" class="nav-item" data-section="skills">Skills</a></li>
+          <li><a href="#certifications" class="nav-item" data-section="certifications">Certificates</a></li>
+          <li><a href="#contact" class="nav-item" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/Venkatraj_D_Resume.pdf" class="btn-nav-download" download="Venkatraj_D_Resume.pdf" id="navResumeDownload" aria-label="Download Venkatraj's Resume PDF">
+          <svg class="pdf-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+          <span>Resume</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full Screen Transitions Container -->
+  <div class="transition-container" aria-hidden="true">
+    <!-- Liquid Wave SVG Reveal -->
+    <svg class="wave-transition" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path id="wavePath" d="M 0 100 L 0 100 Q 50 100 100 100 L 100 100 Z" fill="url(#waveGradient)"></path>
+      <defs>
+        <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#2563eb" />
+          <stop offset="50%" stop-color="#a855f7" />
+          <stop offset="100%" stop-color="#ec4899" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Vertical Panels -->
+    <div class="panels-transition">
+      <div class="t-panel"></div>
+      <div class="t-panel"></div>
+      <div class="t-panel"></div>
+      <div class="t-panel"></div>
+    </div>
+
+    <!-- Particle Dispersion Overlay -->
+    <canvas id="transitionParticlesCanvas"></canvas>
+
+    <!-- Circular Mask Reveal -->
+    <div class="circular-mask-overlay"></div>
+
+    <!-- Radial Expansion Overlay -->
+    <div class="radial-expansion-overlay"></div>
+  </div>
+
+  <!-- Main Views Container -->
+  <div class="viewports-wrapper" id="viewportsWrapper">
+
+    <!-- HOME SECTION -->
+    <section class="section-container active" id="home" role="tabpanel" aria-labelledby="nav-home">
+      <div class="hero-wrapper">
+        <div class="hero-info">
+          <span class="hero-greeting">Hello, I’m</span>
+          <h1 class="hero-name">Venkatraj D</h1>
+          <h2 class="hero-title">Software Engineer | SAPUI5 / Fiori & ABAP Developer</h2>
+          <div class="hero-roles-container">
+            <span class="roles-label">Specialist in:</span>
+            <div class="roles-slider">
+              <span class="role-text active">SAP UI5 Developer</span>
+              <span class="role-text">SAP Fiori Developer</span>
+              <span class="role-text">SAP BTP Developer</span>
+              <span class="role-text">SAP ABAP Developer</span>
+              <span class="role-text">Enterprise Application Developer</span>
+            </div>
+          </div>
+          <p class="hero-description">
+            Software Engineer with 1.5 years of experience in SAP UI5/Fiori and SAP ABAP development, building scalable enterprise applications on SAP S/4HANA and SAP BTP. Skilled in RAP, CAP, CDS Views, OData Services, and responsive SAP Fiori application development.
+          </p>
+          
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary magnetic-btn" id="heroViewProjects">
+              <span>View My Projects</span>
+            </a>
+            <a href="/Venkatraj_D_Resume.pdf" class="btn btn-secondary magnetic-btn" download="Venkatraj_D_Resume.pdf" id="heroDownloadResume">
+              <svg class="pdf-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+              <span>Download Resume</span>
+            </a>
+            <a href="#contact" class="btn btn-outline magnetic-btn" id="heroLetsConnect">
+              <span>Let's Connect</span>
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/venkatraj-d-07009526b" target="_blank" rel="noopener noreferrer" class="social-icon-btn magnetic-btn" aria-label="LinkedIn Profile">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="mailto:venkatrajd4@gmail.com" class="social-icon-btn magnetic-btn" aria-label="Send Email">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="three-canvas-container">
+            <canvas id="threeHeroCanvas"></canvas>
+            <div class="three-instruction-badge">Interactive: Move mouse & hover shapes</div>
+          </div>
+        </div>
+
+        <div class="scroll-indicator-container">
+          <a href="#about" class="scroll-indicator" aria-label="Scroll to About Me">
+            <span class="scroll-dot"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section-container" id="about" role="tabpanel" aria-labelledby="nav-about">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-subtitle">Biography</span>
+          <h2 class="section-title">About Me</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-left">
+            <div class="profile-card-outer">
+              <div class="profile-card">
+                <div class="avatar-container">
+                  <div class="avatar-placeholder" id="avatarImage">
+                    <span class="avatar-initials">VD</span>
+                  </div>
+                </div>
+                <div class="profile-meta">
+                  <h3 class="profile-name">Venkatraj D</h3>
+                  <p class="profile-role">SAP Developer & Software Engineer</p>
+                  <p class="profile-loc">📍 Bangalore, India</p>
+                </div>
+                <div class="profile-stats-pill">
+                  <span class="pulse-dot"></span> Available for Opportunities
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="bio-text">
+              <p id="bioParagraph1"></p>
+              <p id="bioParagraph2"></p>
+            </div>
+
+            <div class="details-list-grid">
+              <div class="detail-item-glass">
+                <span class="detail-label">Experience</span>
+                <span class="detail-value" id="detailExp"></span>
+              </div>
+              <div class="detail-item-glass">
+                <span class="detail-label">Location</span>
+                <span class="detail-value" id="detailLoc"></span>
+              </div>
+              <div class="detail-item-glass">
+                <span class="detail-label">Specialization</span>
+                <span class="detail-value" id="detailSpec"></span>
+              </div>
+              <div class="detail-item-glass">
+                <span class="detail-label">Key Focus</span>
+                <span class="detail-value" id="detailFocus"></span>
+              </div>
+              <div class="detail-item-glass">
+                <span class="detail-label">Education</span>
+                <span class="detail-value" id="detailEdu"></span>
+              </div>
+              <div class="detail-item-glass">
+                <span class="detail-label">CGPA</span>
+                <span class="detail-value" id="detailCGPA"></span>
+              </div>
+            </div>
+
+            <!-- Animated Stats Panel -->
+            <div class="stats-panel-grid" id="aboutStatsGrid">
+              <!-- Dynamically populated -->
+            </div>
+            
+            <div class="about-actions">
+              <a href="/Venkatraj_D_Resume.pdf" class="btn btn-primary btn-iconic download-cv-btn" download="Venkatraj_D_Resume.pdf">
+                <svg class="pdf-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                <span>Download Resume</span>
+              </a>
+              <a href="#experience" class="btn btn-secondary">
+                <span>View Career Path</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="section-container" id="experience" role="tabpanel" aria-labelledby="nav-experience">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-subtitle">Career Timeline</span>
+          <h2 class="section-title">Professional Experience</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="experience-wrapper">
+          <!-- SAP Career Journey -->
+          <div class="exp-category-block">
+            <h3 class="exp-group-title">
+              <span class="exp-icon-main sap-glow">🚀</span> SAP Development Career
+            </h3>
+            <div class="timeline" id="sapTimeline">
+              <!-- Dynamically populated with Capgemini experiences -->
+            </div>
+          </div>
+
+          <!-- Non-SAP Work presented separately -->
+          <div class="exp-category-block secondary-career-block">
+            <h3 class="exp-group-title">
+              <span class="exp-icon-main chemical-glow">🧪</span> Prior Work Experience
+            </h3>
+            <div class="non-sap-experience" id="nonSapExpContainer">
+              <!-- Dynamically populated with PPG Asian Paints -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section-container" id="projects" role="tabpanel" aria-labelledby="nav-projects">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-subtitle">Portfolio Showcases</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Dynamically populated project cards -->
+        </div>
+      </div>
+
+      <!-- Project Detail Modal -->
+      <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="project-modal-backdrop" id="modalBackdrop"></div>
+        <div class="project-modal-content-wrapper">
+          <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close project modal">&times;</button>
+          <div class="project-modal-body" id="modalBody">
+            <!-- Dynamically populated from JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section-container" id="skills" role="tabpanel" aria-labelledby="nav-skills">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-subtitle">Technical Competence</span>
+          <h2 class="section-title">My Skills</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Tabs Navigation -->
+          <div class="skills-tabs" id="skillsTabs" role="tablist">
+            <!-- Dynamically populated tabs -->
+          </div>
+
+          <!-- Skill Cards Grid -->
+          <div class="skills-tab-content" id="skillsTabContent">
+            <!-- Dynamically populated skills grid for active category -->
+          </div>
+
+          <!-- 3D Orbiting Cloud Visualization / Decorative Tech Floating Elements -->
+          <div class="skills-cloud-area">
+            <div class="tech-marquee-wrapper">
+              <div class="tech-marquee-content" id="marqueeContent1">
+                <!-- Dynamically populated marquee -->
+              </div>
+            </div>
+            <div class="tech-marquee-wrapper reverse">
+              <div class="tech-marquee-content" id="marqueeContent2">
+                <!-- Dynamically populated marquee -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section class="section-container" id="certifications" role="tabpanel" aria-labelledby="nav-certifications">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="section-subtitle">Professional Growth</span>
+          <h2 class="section-title">Certifications & Continuous Learning</h2>
+          <div class="section-underline"></div>
+        </div>
+
+        <div class="certifications-slider-outer">
+          <button class="slider-arrow prev" id="certPrev" aria-label="Previous certification">&lt;</button>
+          <div class="certifications-slider-viewport">
+            <div class="certifications-slider" id="certificationsSlider">
+              <!-- Dynamically populated cards -->
+            </div>
+          </div>
+          <button class="slider-arrow next" id="certNext" aria-label="Next certification">&gt;</button>
+        </div>
+
+        <div class="education-block">
+          <div class="section-header">
+            <span class="section-subtitle">Academic Credentials</span>
+            <h2 class="section-title">Education</h2>
+            <div class="section-underline"></div>
+          </div>
+          <div class="education-timeline" id="educationTimeline">
+            <!-- Dynamically populated education timeline -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION (WITH CTA & FOOTER) -->
+    <section class="section-container" id="contact" role="tabpanel" aria-labelledby="nav-contact">
+      <div class="section-inner">
+        <!-- Call to Action Container -->
+        <div class="cta-glass-card">
+          <div class="cta-particle-layer" id="ctaParticles"></div>
+          <div class="cta-content">
+            <h3 class="cta-heading">Have an SAP Project or Opportunity in Mind?</h3>
+            <p class="cta-text">
+              I’m open to opportunities where I can contribute to SAP UI5, Fiori, BTP, ABAP, RAP, CAP, CDS, and OData-based application development.
+            </p>
+            <div class="cta-actions">
+              <a href="#contactFormContainer" class="btn btn-primary magnetic-btn">Let's Work Together</a>
+              <a href="/Venkatraj_D_Resume.pdf" class="btn btn-secondary magnetic-btn" download="Venkatraj_D_Resume.pdf">
+                <svg class="pdf-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+                <span>Download Resume</span>
+              </a>
+              <a href="https://www.linkedin.com/in/venkatraj-d-07009526b" target="_blank" rel="noopener noreferrer" class="btn btn-outline magnetic-btn">Connect on LinkedIn</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-layout" id="contactFormContainer">
+          <div class="contact-info">
+            <div class="section-header align-left">
+              <span class="section-subtitle">Get In Touch</span>
+              <h2 class="section-title">Let’s Connect</h2>
+              <div class="section-underline"></div>
+            </div>
+            
+            <p class="contact-desc">
+              Whether you have a query about a position, a project proposal, or simply want to connect on enterprise software patterns, feel free to drop a message or write to me directly.
+            </p>
+
+            <div class="contact-methods">
+              <div class="contact-card-glass">
+                <div class="contact-card-icon">✉️</div>
+                <div class="contact-card-details">
+                  <span class="card-label">Primary Email</span>
+                  <a href="mailto:venkatrajd4@gmail.com" class="card-value link-accent">venkatrajd4@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-card-glass">
+                <div class="contact-card-icon">🌐</div>
+                <div class="contact-card-details">
+                  <span class="card-label">Professional Network</span>
+                  <a href="https://www.linkedin.com/in/venkatraj-d-07009526b" target="_blank" rel="noopener noreferrer" class="card-value link-accent">linkedin.com/in/venkatraj-d</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-direct-action">
+              <a href="mailto:venkatrajd4@gmail.com" class="btn btn-primary btn-full magnetic-btn" id="directEmailBtn">
+                <span>Email Me Directly</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-wrapper">
+            <div class="form-glass-card">
+              <form id="contactForm" novalidate>
+                <div class="form-group">
+                  <label for="formName">Full Name</label>
+                  <input type="text" id="formName" name="name" placeholder="John Doe" required>
+                  <span class="error-message" id="nameError">Name is required</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="formEmail">Email Address</label>
+                  <input type="email" id="formEmail" name="email" placeholder="john.doe@example.com" required>
+                  <span class="error-message" id="emailError">Enter a valid email address</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="formSubject">Subject</label>
+                  <input type="text" id="formSubject" name="subject" placeholder="Project collaboration..." required>
+                  <span class="error-message" id="subjectError">Subject is required</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="formMessage">Message</label>
+                  <textarea id="formMessage" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                  <span class="error-message" id="messageError">Message cannot be empty</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-submit magnetic-btn" id="formSubmitBtn">
+                  <span class="submit-text">Send Message</span>
+                  <span class="submit-loader" aria-hidden="true"></span>
+                </button>
+              </form>
+
+              <!-- Success Overlay State -->
+              <div class="form-success-state" id="formSuccessState" aria-hidden="true">
+                <div class="success-icon-wrapper">
+                  <div class="success-icon-check">✓</div>
+                </div>
+                <h4 class="success-title">Message Sent!</h4>
+                <p class="success-message">
+                  Thank you for writing to me, Venkatraj D. I will review your message and reply as soon as possible.
+                </p>
+                <button class="btn btn-secondary btn-sm" id="resetFormBtn">Send Another Message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modern Footer -->
+        <footer class="footer-container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <h4 class="footer-logo">Venkatraj D</h4>
+              <p class="footer-subtitle">Software Engineer | SAPUI5 / Fiori & ABAP Developer</p>
+            </div>
+            <div class="footer-links">
+              <ul class="footer-nav">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#certifications">Certificates</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p class="copyright">&copy; <span id="copyrightYear"></span> Venkatraj D. All rights reserved.</p>
+            <p class="design-credo">Designed and developed with creativity, technology, and a passion for enterprise applications.</p>
+            <div class="footer-socials">
+              <a href="https://www.linkedin.com/in/venkatraj-d-07009526b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              </a>
+              <a href="/Venkatraj_D_Resume.pdf" download="Venkatraj_D_Resume.pdf" aria-label="Download Resume">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+              </a>
+            </div>
+            <button class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">↑</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
